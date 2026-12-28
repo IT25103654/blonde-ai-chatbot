@@ -94,14 +94,21 @@ if question:
                 )
 
                 response = client.interactions.create(
-                    model="gemini-3.8-flash",
-                    input=(
-                        SHOP_INFO
-                        + "\nConversation:\n"
-                        + conversation
-                        + "\nassistant:"
-                    )
-                )
+    model="gemini-3.5-flash-lite",
+    store=False,
+    input=(
+        SHOP_INFO
+        + "\nKeep your answer short, clear and direct."
+        + "\nUse a maximum of 3 short sentences."
+        + "\nConversation:\n"
+        + conversation
+        + "\nassistant:"
+    ),
+    generation_config={
+        "thinking_level": "minimal",
+        "max_output_tokens": 250
+    }
+)
 
                 answer = response.output_text
 
